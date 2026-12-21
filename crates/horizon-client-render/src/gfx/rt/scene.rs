@@ -57,6 +57,10 @@ const FIRST_STORE: u64 = 1 << 20;
 const MOST_STORE: u64 = 1 << 26;
 /// Chunks around the camera the TLAS spans, unless `HORIZON_RT_CHUNKS` says otherwise. The
 /// #1180 spike's TLAS over every section cost 2-7 ms of CPU a frame at render distance 32.
+/// iOS uses a tighter default radius to stay within mobile thermal and unified-memory budgets.
+#[cfg(target_os = "ios")]
+const REACH: i32 = 5;
+#[cfg(not(target_os = "ios"))]
 const REACH: i32 = 8;
 /// Bytes per vertex of the entity stream.
 const ENTITY_STRIDE: u64 = std::mem::size_of::<Vertex>() as u64;

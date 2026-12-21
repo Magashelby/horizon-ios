@@ -10,9 +10,22 @@ struct GameVersion: Identifiable, Hashable, Sendable {
 struct LaunchSettings: Codable, Equatable, Sendable {
     var resolutionScale: Double = 1.0
     var frameRate: Int = 60
+    var rayTracing: Bool = true
     var toggleSprint = false
     var hotbarOffset: Double = 0
     var hapticsEnabled = true
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        resolutionScale = try c.decodeIfPresent(Double.self, forKey: .resolutionScale) ?? 1.0
+        frameRate = try c.decodeIfPresent(Int.self, forKey: .frameRate) ?? 60
+        rayTracing = try c.decodeIfPresent(Bool.self, forKey: .rayTracing) ?? true
+        toggleSprint = try c.decodeIfPresent(Bool.self, forKey: .toggleSprint) ?? false
+        hotbarOffset = try c.decodeIfPresent(Double.self, forKey: .hotbarOffset) ?? 0
+        hapticsEnabled = try c.decodeIfPresent(Bool.self, forKey: .hapticsEnabled) ?? true
+    }
 }
 
 enum InstallEvent: Sendable {

@@ -125,6 +125,8 @@ final class GameLink: ObservableObject {
     var prepareSession: () async throws -> Void = {
         throw AccountError("Account setup is not ready. Try Play again.")
     }
+    /// Installed by RealLauncherService; what the engine reads as it opens its GPU device, set before every start.
+    var prepareGraphics: () async -> Void = {}
     /// What to ask as soon as the title screen can take it: Play tapped while the game was loading.
     @MainActor
     private final class LaunchAttempt {
@@ -388,6 +390,8 @@ final class GameLink: ObservableObject {
         } onCancel: {
             preparation.cancel()
         }
+        try check(attempt)
+        await prepareGraphics()
         try check(attempt)
         // The cached phase can predate Quit/reset. Ask the backend on every
         // intent, and assign ownership before it is allowed to start loading.

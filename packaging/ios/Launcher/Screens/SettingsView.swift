@@ -39,10 +39,14 @@ struct SettingsView: View {
                         Text("60 fps").tag(60)
                         Text("120 fps").tag(120)
                     }
+                    Toggle(isOn: $store.settings.rayTracing) {
+                        Label("Hardware Ray Tracing", systemImage: "rays")
+                    }
+                    .disabled(!RayTracing.isSupported)
                 } header: {
                     Text("Graphics")
                 } footer: {
-                    Text("Lower resolution saves battery and keeps older devices cool.")
+                    Text("Lower resolution saves battery and keeps older devices cool. Ray tracing adds water reflections and sun shadows when no other shader pack is picked. It needs an A17 Pro or newer with iOS 18. Restart the app to apply a change.")
                 }
 
                 Section("Controls") {

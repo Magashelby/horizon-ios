@@ -163,6 +163,10 @@ targets:
     productName: HorizonLauncherKit
     sources:
       - path: Launcher
+      # The shader pack behind the Hardware Ray Tracing switch, copied as a folder (Launcher/Model/RayTracing.swift).
+      - path: ../../crates/horizon-shader-api/packs/iphone_rt
+        type: folder
+        buildPhase: resources
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES

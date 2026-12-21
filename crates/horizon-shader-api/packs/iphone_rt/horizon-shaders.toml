@@ -1,0 +1,18 @@
+schema = 1
+id = "iphone_rt"
+name = "iPhone RT (A17 Pro)"
+version = "1.0.0"
+api = "0.2"
+description = "Hardware ray-traced water reflections with Fresnel and soft sun shadows tuned for Apple Silicon (iPhone 15 Pro / A17 Pro, Metal Ray Queries)."
+authors = ["Horizon iOS RT"]
+license = "MIT"
+
+[ray_tracing]
+
+[material]
+file = "material.wgsl"
+name = "Ray-traced Fresnel water reflections"
+
+[[post]]
+file = "post.wgsl"
+name = "Soft ray-traced sun shadows"

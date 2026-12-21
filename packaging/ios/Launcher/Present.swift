@@ -8,6 +8,8 @@ import UIKit
 @_cdecl("horizon_launcher_present")
 public func horizonLauncherPresent(_ submit: HorizonSubmit?) -> Bool {
     Diagnostics.record("Launcher presented")
+    // Also for a start without the launcher (prepareLauncherPresentation's fallback).
+    RayTracing.applyEnvironment(enabled: RayTracing.isEnabled)
     Bridge.submit = submit
     Theme.registerFonts()
     DispatchQueue.main.async { present() }

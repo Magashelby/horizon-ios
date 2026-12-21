@@ -12,6 +12,7 @@ final class RealLauncherService: LauncherService {
     private init() {
         // The launcher stands in front of the game until Play hands it back.
         game.gameFilesSetupBusy = { [weak self] in self?.installer != nil }
+        game.prepareGraphics = { await RayTracing.prepare() }
     }
 
     /// Set by `horizon_launcher_present` (Present.swift) to the closure that dismisses the launcher.
